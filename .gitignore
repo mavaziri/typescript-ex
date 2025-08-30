@@ -1,6 +1,15 @@
+# Node dependencies
 node_modules/
+
+# Parcel cache and build output
+.cache/
 dist/
-build/
+.parcel-cache/
+
+# Environment files
 .env
+
+# OS & editor files
 .DS_Store
 .vscode/
+
