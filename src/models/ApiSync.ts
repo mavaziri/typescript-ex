@@ -1,12 +1,14 @@
-import axios, { AxiosPromise } from 'axios';
-import { UserProps } from './User';
+import axios from 'axios';
+import type { AxiosPromise } from 'axios';
+
+import type { Sync } from './Model';
 
 // generic constraints
-interface HasId {
+interface EntityWithId {
   id?: string;
 }
 
-export class ApiSync<T extends HasId> {
+export class ApiSync<T extends EntityWithId> implements Sync<T> {
   constructor(public rootUrl: string) {}
 
   fetch(id: string): AxiosPromise {

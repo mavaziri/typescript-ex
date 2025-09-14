@@ -1,14 +1,43 @@
-export class UserForm {
-  constructor(public parent: Element) {}
+import type { User, UserProps } from '../models/User';
+import { View } from './View';
 
-  template(): string {
-    return `<div><h1>User Form</h1><Input/></div>`;
+export class UserForm extends View<User, UserProps> {
+  eventMappings(): { [key: string]: () => void } {
+    // debugger;
+    // this.model.getData('age')
+
+    return {
+      'click:.set-age': this.onSetAgeClick,
+      'click:.set-name': this.onSetNameClick,
+      'click:.save-model': this.onSaveClick,
+    };
   }
 
-  render(): void {
-    const templateElement = document.createElement('template');
-    templateElement.innerHTML = this.template();
+  onSaveClick = (): void => {
+    this.model.save();
+  };
 
-    this.parent.append(templateElement.content);
+  onSetNameClick = (): void => {
+    const input = this.parent.querySelector('input');
+
+    if (input) {
+      const name = input.value;
+
+      this.model.set({ name });
+    }
+  };
+
+  onSetAgeClick = (): void => {
+    this.model.setRandomAge();
+  };
+
+  template(): string {
+    // debugger;
+    return `<div>  
+    <input placeholder='${this.model.getData('name')}'/>
+    <button class='set-name'>Change Name</button>
+    <button class='set-age'>Set Random Age</button>
+    <button class='save-model'>Save User</button>
+    </div>`;
   }
 }

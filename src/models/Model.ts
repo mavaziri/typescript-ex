@@ -1,4 +1,4 @@
-import { AxiosPromise, AxiosResponse } from 'axios';
+import type { AxiosPromise, AxiosResponse } from 'axios';
 
 interface ModelAttributes<T> {
   getData<K extends keyof T>(key: K): T[K];
@@ -6,21 +6,21 @@ interface ModelAttributes<T> {
   getAll(): T;
 }
 
-interface Sync<T> {
+export interface Sync<T> {
   fetch(id: string): AxiosPromise;
   save(data: T): AxiosPromise;
 }
 
-interface Events {
+export interface Events {
   on(eventName: string, callback: () => void): void;
   trigger(eventName: string): void;
 }
 
-interface HasId {
+export interface EntityWithId {
   id?: string;
 }
 
-export class Model<T extends HasId> {
+export class Model<T extends EntityWithId> {
   constructor(
     private attributes: ModelAttributes<T>,
     private events: Events,
@@ -32,10 +32,12 @@ export class Model<T extends HasId> {
   // get = this.attributes.getData;
 
   get on() {
+    // debugger;
     return this.events.on;
   }
 
   get trigger() {
+    // debugger;
     return this.events.trigger;
   }
 
@@ -70,5 +72,9 @@ export class Model<T extends HasId> {
       .catch(() => {
         this.trigger('error');
       });
+  }
+
+  customFunc(): void {
+    console.log('Generic custom function in Model');
   }
 }

@@ -26,11 +26,21 @@ export class User extends Model<UserProps> {
       User.buildUser(json)
     );
   }
+
+  setRandomAge(): void {
+    const age = Math.round(Math.random() * 100);
+    this.set({ age: age });
+  }
+
+  customFunc(): void {
+    console.log('User with custom logic');
+    super.customFunc();
+  }
 }
 
-const user = User.buildUser({});
-user.getData('name');
-user.getData('age');
+// const user = User.buildUser({});
+// user.getData('name');
+// user.getData('age');
 
 // Option #1
 // Accept dependencies as second constructor argument
